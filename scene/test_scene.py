@@ -4,9 +4,9 @@ scene=bpy.context.scene
 scene.render.engine='CYCLES'; scene.cycles.samples=16; scene.cycles.device='CPU'
 scene.render.resolution_x=540; scene.render.resolution_y=960; scene.render.fps=24
 scene.frame_start=1; scene.frame_end=48
-scene.render.filepath=os.path.join(os.getcwd(),'out','test-render.mp4')
-scene.render.image_settings.file_format='FFMPEG'
-scene.render.ffmpeg.format='MPEG4'; scene.render.ffmpeg.codec='H264'; scene.render.ffmpeg.audio_codec='NONE'
+frames=os.path.join(os.getcwd(),'out','frames'); os.makedirs(frames,exist_ok=True)
+scene.render.filepath=os.path.join(frames,'f')
+scene.render.image_settings.file_format='PNG'
 bpy.ops.mesh.primitive_monkey_add(size=2, location=(0,0,1))
 suz=bpy.context.object
 mat=bpy.data.materials.new('Ungu'); mat.use_nodes=True
@@ -21,6 +21,6 @@ scene.camera=bpy.context.object
 world=bpy.data.worlds.new('W'); scene.world=world; world.use_nodes=True
 world.node_tree.nodes['Background'].inputs[0].default_value=(0.05,0.07,0.15,1)
 bpy.ops.render.render(animation=True)
+import subprocess
+subprocess.run(['ffmpeg','-y','-framerate','24','-i',os.path.join(frames,'f%04d.png'),'-c:v','libx264','-pix_fmt','yuv420p',os.path.join(os.getcwd(),'out','test-render.mp4')],check=True)
 print('RENDER SELESAI')
-
-# pemicu render tes pertama
