@@ -22,3 +22,5 @@ world=bpy.data.worlds.new('W'); scene.world=world; world.use_nodes=True
 world.node_tree.nodes['Background'].inputs[0].default_value=(0.05,0.07,0.15,1)
 bpy.ops.render.render(animation=True)
 print('RENDER SELESAI')
+
+# pemicu render tes pertama
